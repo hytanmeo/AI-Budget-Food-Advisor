@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🍜 AI Budget Food Advisor</title>
+    <link rel="stylesheet" href="style/style.css">
+</head>
+
+<body>
+    <div class="main-container">
+        <header>
+            <div class="logo">🍜💡</div>
+            <h1>AI Budget Food Advisor</h1>
+            <p>Smart food recommendations based on your budget</p>
+
+            <div class="lang-toggle">
+                <button class="lang-btn active" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="vi">VI</button>
+            </div>
+        </header>
+
+        <main class="dashboard-layout">
+            <section class="input-panel">
+                <div class="info-banner">
+                    ℹ️ App suggests <strong>FOOD TYPES</strong> based on budget + 
+                    <strong>matches with real restaurants in Ho Chi Minh City</strong>
+                </div>
+
+                <div class="input-group">
+                    <label for="budget">💰 Your Budget:</label>
+                    <input type="range" id="budget" min="10000" max="200000" step="5000" value="50000">
+                    <span id="budget-display">50,000đ</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="location">📍 Area:</label>
+                    <select id="location">
+                        <option value="District 1">District 1</option>
+                        <option value="District 3">District 3</option>
+                        <option value="District 4">District 4</option>
+                        <option value="District 5">District 5</option>
+                        <option value="District 6">District 6</option>
+                        <option value="District 7">District 7</option>
+                        <option value="District 8">District 8</option>
+                        <option value="District 10">District 10</option>
+                        <option value="District 11">District 11</option>
+                        <option value="District 12">District 12</option>
+                        <option value="Binh Thanh">Binh Thanh</option>
+                        <option value="Phu Nhuan">Phu Nhuan</option>
+                        <option value="Go Vap">Go Vap</option>
+                        <option value="Tan Binh">Tan Binh</option>
+                        <option value="Tan Phu">Tan Phu</option>
+                        <option value="Binh Tan">Binh Tan</option>
+                        <option value="Thu Duc">Thu Duc</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="temp-feel">🌤 How does the weather feel?</label>
+                    <select id="temp-feel">
+                        <option value="neutral">Normal / I don't care</option>
+                        <option value="hot">Hot & sweaty 🥵</option>
+                        <option value="warm">Warm but okay 😌</option>
+                        <option value="cool">Cool / a bit chilly 🧥</option>
+                        <option value="rainy">Rainy / wet 🌧️</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>😊 Your Mood Today:</label>
+                    <div class="mood-buttons">
+                        <button class="mood-btn active" data-mood="happy">😊 Happy</button>
+                        <button class="mood-btn" data-mood="sad">😢 Sad</button>
+                        <button class="mood-btn" data-mood="hungry">🤤 Hungry</button>
+                        <button class="mood-btn" data-mood="stressed">😤 Stressed</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="user-prompt">✍️ Additional notes (optional):</label>
+                    <div class="prompt-wrapper">
+                        <textarea id="user-prompt" placeholder="E.g., vegetarian, in a hurry..."></textarea>
+                        <button id="voice-btn" title="Voice input">🎤</button>
+                    </div>
+                </div>
+
+                <button id="find-btn" class="primary-btn">🔍 Find Food Now!</button>
+            </section>
+
+            <section class="results-panel">
+                <div id="results-placeholder" class="results-placeholder">
+                    <div class="placeholder-icon">🍽️</div>
+                    <h2>Your AI-powered food recommendations will appear here!</h2>
+                    <p>Fill in the details on the left and click "Find Food Now".</p>
+                </div>
+                <div id="loading" class="loading hidden">
+                    <div class="food-animation">
+                        <span>🍜</span><span>🍔</span><span>🍕</span>
+                    </div>
+                    <p>🤖 AI is analyzing...</p>
+                </div>
+                <div id="results-content"></div>
+            </section>
+        </main>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>
